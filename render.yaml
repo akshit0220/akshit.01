@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: gym-management-system
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 4 --timeout 120
+    healthCheckPath: /health
+    disk:
+      name: gym-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: GYM_DATABASE_PATH
+        value: /var/data/gym.db
+      - key: GYM_COOKIE_SECURE
+        value: "true"
+      - key: GYM_SECRET_KEY
+        generateValue: true
